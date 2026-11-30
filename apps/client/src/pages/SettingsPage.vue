@@ -16,8 +16,13 @@
         aria-describedby="language-description"
         @change="handleLanguageChange"
       >
-        <option value="zh_CN">简体中文</option>
-        <option value="en_US">English</option>
+        <option
+          v-for="supportedLanguage in supportedLanguages"
+          :key="supportedLanguage"
+          :value="supportedLanguage"
+        >
+          {{ LANGUAGE_LABELS[supportedLanguage] }}
+        </option>
       </select>
     </div>
 
@@ -47,10 +52,19 @@
 </template>
 
 <script setup lang="ts">
-import { useI18n, useTheme, type Theme } from '@repo/composables';
+import {
+  supportedLanguages,
+  useI18n,
+  useTheme,
+  type SupportedLanguage,
+  type Theme,
+} from '@repo/composables';
 import { THEMES } from '@repo/styles/themes';
 
-type SupportedLanguage = 'zh_CN' | 'en_US';
+const LANGUAGE_LABELS = {
+  zh_CN: '简体中文',
+  en_US: 'English',
+} as const satisfies Record<SupportedLanguage, string>;
 
 const { t, language, changeLanguage } = useI18n();
 const { theme, changeTheme } = useTheme();

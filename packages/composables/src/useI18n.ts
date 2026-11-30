@@ -1,7 +1,5 @@
-import i18next, { changeLanguage } from '@repo/i18n';
+import i18next, { changeLanguage, type SupportedLanguage } from '@repo/i18n';
 import { computed, onScopeDispose, ref } from 'vue';
-
-type SupportedLanguage = 'zh_CN' | 'en_US';
 
 export function useI18n() {
   const language = ref<SupportedLanguage>(i18next.language as SupportedLanguage);
