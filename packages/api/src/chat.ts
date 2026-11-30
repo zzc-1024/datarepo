@@ -1,15 +1,9 @@
 import { asyncIteratorObject } from '@orpc/contract';
 import { oc } from '@orpc/contract';
+import { ChatListSchema } from '@repo/database';
 import { z } from 'zod';
 
-export const ChatItemSchema = z.object({
-  role: z.enum(['system', 'user', 'assistant']),
-  name: z.string().optional(),
-  content: z.string(),
-  timestamp: z.date(),
-});
-
-export const ChatListSchema = z.array(ChatItemSchema);
+export { ChatItemSchema, ChatListSchema } from '@repo/database';
 
 // 定义流式输出的事件类型
 export const ChatStreamEventSchema = z.discriminatedUnion('type', [

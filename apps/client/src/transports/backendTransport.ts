@@ -37,7 +37,7 @@ export class BackendTransport implements ChatTransport {
       const chatList = messages.map(({ role, content }) => ({
         role,
         content,
-        timestamp: new Date(),
+        timestamp: new Date().toISOString(),
       }));
 
       const stream = await this.client.chat.chatStream(

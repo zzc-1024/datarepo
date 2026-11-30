@@ -7,6 +7,7 @@ import { contract } from '@repo/api';
 
 import { chatRouter } from './chat.js';
 import { conversationRouter } from './conversation.js';
+import { initializeDatabase } from './database/index.js';
 import { modelProviderRouter } from './modelProvider.js';
 
 const os = implement(contract);
@@ -42,5 +43,7 @@ if (!host.trim()) {
 if (!Number.isInteger(port) || port < 1 || port > 65_535) {
   throw new Error('PORT must be an integer between 1 and 65535.');
 }
+
+await initializeDatabase();
 
 server.listen(port, host, () => console.log(`Listening on ${host}:${port}`));

@@ -3,7 +3,8 @@ import { implement } from '@orpc/server';
 import { contract } from '@repo/api';
 import OpenAI from 'openai';
 
-import { fakeDB } from './database/modelProviderModel.js';
+import { db } from './database/index.js';
+import { findModelProvider } from './database/modelProviderModel.js';
 
 const os = implement(contract);
 
@@ -20,7 +21,7 @@ export const chatStreamImpl = os.chat.chatStream.handler(async function* ({ inpu
   }));
 
   // 解包 modelProvider
-  const modelProvider = fakeDB.find((provider) => provider.id === modelProviderId);
+  const modelProvider = await findModelProvider(db, modelProviderId);
   if (modelProvider === undefined) {
     yield {
       type: 'finish',

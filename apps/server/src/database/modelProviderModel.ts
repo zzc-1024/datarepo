@@ -1,31 +1,36 @@
-import type { ModelProviderSchema } from '@repo/api';
-import { z } from 'zod';
+import { modelProviders } from '@repo/database';
+import { eq } from 'drizzle-orm';
 
-/**
- * 默认模型服务配置
- *
- * 通过环境变量注入，避免把密钥写进源码；
- * E2E 通过覆盖这些变量把请求指向本地替身上游。
- */
-const DEFAULT_BASE_URL = process.env.OPENAI_BASE_URL ?? 'https://api.deepseek.com';
-const DEFAULT_API_KEY = process.env.OPENAI_API_KEY ?? '';
-const DEFAULT_MODEL = process.env.OPENAI_MODEL ?? 'deepseek-flash';
+import type { Database } from './connection.js';
 
-export const fakeDB: z.infer<typeof ModelProviderSchema>[] = [
-  {
-    id: '1',
-    name: 'Earth',
-    description: 'Our home planet',
-    baseUrl: DEFAULT_BASE_URL,
-    apiKey: DEFAULT_API_KEY,
-    model: DEFAULT_MODEL,
-  },
-  {
-    id: '2',
-    name: 'Mars',
-    description: 'The red planet',
-    baseUrl: 'https://api.mars.com',
-    apiKey: 'key2',
-    model: 'model2',
-  },
-];
+export async function initializeDefaultModelProvider(db: Database, env: NodeJS.ProcessEnv) {
+  await db
+    .insert(modelProviders)
+    .values({
+      id: '1',
+      name: 'Earth',
+      description: 'Our home planet',
+      baseUrl: env.OPENAI_BASE_URL ?? 'https://api.deepseek.com',
+      apiKey: env.OPENAI_API_KEY ?? '',
+      model: env.OPENAI_MODEL ?? 'deepseek-flash',
+    })
+    .onConflictDoNothing();
+}
+
+export async function listModelProviders(db: Database) {
+  return db.select().from(modelProviders);
+}
+
+export async function findModelProvider(db: Database, id: string) {
+  const [row] = await db.select().from(modelProviders).where(eq(modelProviders.id, id));
+  return row;
+}
+
+export async function createModelProvider(
+  db: Database,
+  provider: typeof modelProviders.$inferInsert,
+) {
+  const [row] = await db.insert(modelProviders).values(provider).returning();
+  if (!row) throw new Error('Failed to create model provider.');
+  return row;
+}

@@ -1,20 +1,8 @@
 import { oc } from '@orpc/contract';
+import { ConversationSchema, ConversationSummarySchema } from '@repo/database';
 import { z } from 'zod';
 
-import { ChatListSchema } from './chat.js';
-
-/** 会话摘要：历史列表只需要标题和时间，避免一次传输全部消息 */
-export const ConversationSummarySchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  createdAt: z.date(),
-  updatedAt: z.date(),
-});
-
-/** 完整会话：包含全部聊天消息 */
-export const ConversationSchema = ConversationSummarySchema.extend({
-  messages: ChatListSchema,
-});
+export { ConversationSchema, ConversationSummarySchema } from '@repo/database';
 
 export type ConversationSummary = z.infer<typeof ConversationSummarySchema>;
 export type Conversation = z.infer<typeof ConversationSchema>;
@@ -22,19 +10,18 @@ export type Conversation = z.infer<typeof ConversationSchema>;
 export const listConversationsContract = oc.output(z.array(ConversationSummarySchema));
 
 export const findConversationContract = oc
-  .input(z.object({ id: z.string() }))
+  .input(ConversationSchema.pick({ id: true }))
   .output(ConversationSchema.optional());
 
 export const createConversationContract = oc
-  .input(z.object({ title: z.string().default('') }))
+  .input(z.object({ title: ConversationSchema.shape.title.default('') }))
   .output(ConversationSchema);
 
 export const updateConversationContract = oc
   .input(
-    z.object({
-      id: z.string(),
-      title: z.string().optional(),
-      messages: ChatListSchema.optional(),
+    ConversationSchema.pick({ id: true, title: true, messages: true }).partial({
+      title: true,
+      messages: true,
     }),
   )
   .output(ConversationSchema.optional());

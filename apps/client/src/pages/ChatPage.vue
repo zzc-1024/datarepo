@@ -90,7 +90,7 @@ async function sendMessage(text: string): Promise<void> {
   const summary = conversations.value.find((item) => item.id === conversationId);
   const isFirstUserMessage = !messages.value.some((message) => message.role === 'user');
 
-  // 等本轮流式回复结束后，再把消息写回内存数据库
+  // 等本轮流式回复结束后，再保存消息
   await handleSend(text);
 
   // 会话已切换时，不要把当前消息写到另一个会话
@@ -108,7 +108,7 @@ async function sendMessage(text: string): Promise<void> {
       messages: messages.value.map(({ role, content }) => ({
         role,
         content,
-        timestamp: new Date(),
+        timestamp: new Date().toISOString(),
       })),
     });
     await refreshConversations();
