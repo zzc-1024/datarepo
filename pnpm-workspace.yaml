@@ -5,6 +5,7 @@ packages:
 
 allowBuilds:
   esbuild: true
+  vue-demi: true
 
 overrides:
   fast-uri@3: 3.1.7
@@ -22,6 +23,7 @@ catalog:
 
   # 前端 UI 组件库
   reka-ui: ^2.11.0
+  '@tanstack/vue-query': ^5.108.4
   '@tanstack/vue-table': ^9.3.1
 
   # 服务端

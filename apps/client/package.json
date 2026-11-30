@@ -21,6 +21,7 @@
     "@repo/components": "workspace:*",
     "@repo/composables": "workspace:*",
     "@repo/styles": "workspace:*",
+    "@tanstack/vue-query": "catalog:",
     "mermaid": "^12.2.0",
     "vue": "catalog:"
   },
