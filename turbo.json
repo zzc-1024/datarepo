@@ -21,6 +21,9 @@
     "check-types": {
       "dependsOn": ["^check-types"]
     },
+    "test": {
+      "dependsOn": ["^test"]
+    },
     "dev": {
       "cache": false,
       "persistent": true
@@ -28,6 +31,10 @@
     "test:e2e": {
       "cache": false,
       "outputs": ["playwright-report/**", "test-results/**"]
+    },
+    "test:e2e:ui": {
+      "cache": false,
+      "persistent": true
     }
   }
 }

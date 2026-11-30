@@ -10,7 +10,8 @@
     "dev": "vite",
     "build": "pnpm run type-check && vite build",
     "preview": "vite preview",
-    "type-check": "vue-tsc --build"
+    "type-check": "pnpm run check-types",
+    "check-types": "vue-tsc --build"
   },
   "dependencies": {
     "@matechat/core": "^1.14.0",

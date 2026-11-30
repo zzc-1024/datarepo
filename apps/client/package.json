@@ -9,7 +9,8 @@
     "build:cloudbase": "vite build --mode cloudbase --outDir cloudbase/dist && node scripts/build-cloudbase.mjs",
     "dev": "vite",
     "preview": "vite preview",
-    "type-check": "vue-tsc --build"
+    "type-check": "pnpm run check-types",
+    "check-types": "vue-tsc --build"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.2",

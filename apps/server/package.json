@@ -9,7 +9,7 @@
     "dev": "tsx watch src/dev.ts",
     "build:cloudbase": "vite build --config vite.config.ts --mode cloudbase",
     "check-types": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts"
   },
