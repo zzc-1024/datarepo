@@ -55,5 +55,10 @@ jobs:
       - name: Run unit tests
         run: pnpm run test
 
+      - name: Prepare build environment
+        run: |
+          cp .env.example .env
+          sed -i 's|^API_ORIGIN=$|API_ORIGIN=http://127.0.0.1:3000|' .env
+
       - name: Build
         run: pnpm run build
