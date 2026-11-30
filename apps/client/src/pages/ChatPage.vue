@@ -1,10 +1,15 @@
 <script setup lang="ts">
-import type { ConversationSummary } from '@repo/api';
 import { ChatPanel, RepoListbox } from '@repo/components';
 import { useChat, useI18n } from '@repo/composables';
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
 
 import { client } from '@/client';
+import {
+  useConversationListQuery,
+  useConversationQuery,
+  useCreateConversationMutation,
+  useUpdateConversationMutation,
+} from '@/queries/conversation';
 import { BackendTransport } from '@/transports/backendTransport';
 
 /** 页面可用宽度低于该值时，历史列表收进抽屉 */
@@ -14,8 +19,14 @@ const { t } = useI18n();
 const pageRef = useTemplateRef<HTMLElement>('pageRef');
 
 /* ========== 会话列表 ========== */
-const conversations = ref<ConversationSummary[]>([]);
 const selectedConversationId = ref<string | null>(null);
+const conversationsQuery = useConversationListQuery();
+const conversationQuery = useConversationQuery(selectedConversationId);
+const createConversationMutation = useCreateConversationMutation();
+const updateConversationMutation = useUpdateConversationMutation();
+const conversations = computed(() => conversationsQuery.data.value ?? []);
+const dirtyConversationId = ref<string | null>(null);
+let hasInitializedConversations = false;
 
 /* ========== 响应式布局 ========== */
 const isCompact = ref(false);
@@ -49,35 +60,24 @@ const historyLabels = computed<Record<string | number, string>>(() =>
 );
 
 /* ========== 会话操作 ========== */
-async function refreshConversations(): Promise<void> {
-  conversations.value = await client.conversation.list();
-}
-
-async function loadConversation(id: string): Promise<void> {
-  try {
-    const conversation = await client.conversation.find({ id });
-    setMessages(conversation?.messages.map(({ role, content }) => ({ role, content })) ?? []);
-  } catch (error) {
-    console.error('[ChatPage] 加载会话失败：', error);
-    setMessages([]);
-  }
-}
-
 function handleSelectConversation(value: string | number | null): void {
   if (typeof value !== 'string' || value === selectedConversationId.value) return;
 
+  dirtyConversationId.value = null;
   selectedConversationId.value = value;
+  setMessages([]);
   isHistoryOpen.value = false;
-  void loadConversation(value);
 }
 
 async function createConversation(): Promise<void> {
+  if (createConversationMutation.isPending.value) return;
+
   try {
-    const conversation = await client.conversation.create({ title: '' });
+    const conversation = await createConversationMutation.mutateAsync({ title: '' });
+    dirtyConversationId.value = null;
     selectedConversationId.value = conversation.id;
     setMessages([]);
     isHistoryOpen.value = false;
-    await refreshConversations();
   } catch (error) {
     console.error('[ChatPage] 新建会话失败：', error);
   }
@@ -85,24 +85,25 @@ async function createConversation(): Promise<void> {
 
 async function sendMessage(text: string): Promise<void> {
   const conversationId = selectedConversationId.value;
-  if (!conversationId) return;
+  if (!conversationId || loading.value) return;
 
   const summary = conversations.value.find((item) => item.id === conversationId);
   const isFirstUserMessage = !messages.value.some((message) => message.role === 'user');
-
-  // 等本轮流式回复结束后，再保存消息
-  await handleSend(text);
-
-  // 会话已切换时，不要把当前消息写到另一个会话
-  if (selectedConversationId.value !== conversationId) return;
-
-  const autoTitle =
-    summary && !summary.title && isFirstUserMessage
-      ? text.trim().slice(0, 24) || t.value('chat.conversation.untitled')
-      : undefined;
+  dirtyConversationId.value = conversationId;
 
   try {
-    await client.conversation.update({
+    // 等本轮流式回复结束后，再保存消息
+    await handleSend(text);
+
+    // 会话已切换时，不要把当前消息写到另一个会话
+    if (selectedConversationId.value !== conversationId) return;
+
+    const autoTitle =
+      summary && !summary.title && isFirstUserMessage
+        ? text.trim().slice(0, 24) || t.value('chat.conversation.untitled')
+        : undefined;
+
+    await updateConversationMutation.mutateAsync({
       id: conversationId,
       ...(autoTitle ? { title: autoTitle } : {}),
       messages: messages.value.map(({ role, content }) => ({
@@ -111,14 +112,63 @@ async function sendMessage(text: string): Promise<void> {
         timestamp: new Date().toISOString(),
       })),
     });
-    await refreshConversations();
+
+    if (dirtyConversationId.value === conversationId) {
+      dirtyConversationId.value = null;
+    }
   } catch (error) {
     console.error('[ChatPage] 保存会话失败：', error);
   }
 }
 
 /* ========== 生命周期 ========== */
-onMounted(async () => {
+watch(
+  () => conversationsQuery.isSuccess.value,
+  async (isSuccess) => {
+    if (!isSuccess || hasInitializedConversations) return;
+
+    hasInitializedConversations = true;
+    const firstConversation = conversations.value[0];
+    if (firstConversation) {
+      selectedConversationId.value = firstConversation.id;
+    } else {
+      await createConversation();
+    }
+  },
+  { immediate: true },
+);
+
+watch(
+  () => conversationQuery.data.value,
+  (conversation) => {
+    if (
+      !conversation ||
+      conversation.id !== selectedConversationId.value ||
+      dirtyConversationId.value === conversation.id
+    ) {
+      return;
+    }
+
+    setMessages(conversation.messages.map(({ role, content }) => ({ role, content })));
+  },
+  { immediate: true },
+);
+
+watch(
+  () => conversationsQuery.error.value,
+  (error) => {
+    if (error) console.error('[ChatPage] 加载会话列表失败：', error);
+  },
+);
+
+watch(
+  () => conversationQuery.error.value,
+  (error) => {
+    if (error) console.error('[ChatPage] 加载会话失败：', error);
+  },
+);
+
+onMounted(() => {
   if (pageRef.value) {
     resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
@@ -126,19 +176,6 @@ onMounted(async () => {
     });
     resizeObserver.observe(pageRef.value);
     updateCompactState(pageRef.value.clientWidth);
-  }
-
-  try {
-    await refreshConversations();
-    const firstConversation = conversations.value[0];
-    if (firstConversation) {
-      selectedConversationId.value = firstConversation.id;
-      await loadConversation(firstConversation.id);
-    } else {
-      await createConversation();
-    }
-  } catch (error) {
-    console.error('[ChatPage] 初始化会话失败：', error);
   }
 });
 

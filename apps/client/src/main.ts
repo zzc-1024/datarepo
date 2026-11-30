@@ -1,7 +1,9 @@
+import { VueQueryPlugin } from '@tanstack/vue-query';
 import { createApp } from 'vue';
 
 import '@repo/styles/main.css';
 
 import App from './App.vue';
+import { queryClient } from './queryClient';
 
-createApp(App).mount('#app');
+createApp(App).use(VueQueryPlugin, { queryClient }).mount('#app');
