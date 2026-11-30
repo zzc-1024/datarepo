@@ -1,0 +1,7 @@
+staged_files="$(git diff --cached --name-only --diff-filter=ACMR)"
+if [ -n "$staged_files" ]; then
+  git diff --cached --name-only --diff-filter=ACMR -z |
+    xargs -0 pnpm exec secretlint --no-terminalLink --no-color
+fi
+pnpm run check:lint
+pnpm run check-types
