@@ -1,0 +1,17 @@
+import type { TranslationShape } from '../../types';
+import type { ZhCnResource } from '../zh_CN';
+import { chat } from './chat';
+import { common } from './common';
+import { navigation } from './navigation';
+import { settings } from './settings';
+import { windowControls } from './windowControls';
+
+export const en_US = {
+  translation: {
+    ...common,
+    chat,
+    navigation,
+    settings,
+    window_controls: windowControls,
+  },
+} satisfies TranslationShape<ZhCnResource>;
