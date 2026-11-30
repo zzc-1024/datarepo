@@ -17,6 +17,7 @@
     "@electric-sql/pglite": "^0.6.0",
     "@orpc/server": "catalog:",
     "@repo/api": "workspace:*",
+    "@repo/database": "workspace:*",
     "drizzle-orm": "catalog:",
     "openai": "catalog:",
     "pg": "^8.23.1",

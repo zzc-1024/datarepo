@@ -4,6 +4,9 @@
   "private": true,
   "description": "Shared database schema and validation definitions",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "dependencies": {
     "drizzle-orm": "catalog:",
     "zod": "catalog:"

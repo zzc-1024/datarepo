@@ -384,6 +384,9 @@ importers:
       '@repo/api':
         specifier: workspace:*
         version: link:../../packages/api
+      '@repo/database':
+        specifier: workspace:*
+        version: link:../../packages/database
       drizzle-orm:
         specifier: 'catalog:'
         version: 1.0.0-rc.6(@electric-sql/pglite@0.6.0)(@types/pg@8.23.1)(pg@8.23.1)(zod@4.6.5)
@@ -427,6 +430,9 @@ importers:
       '@orpc/contract':
         specifier: 'catalog:'
         version: 2.0.0-beta.40
+      '@repo/database':
+        specifier: workspace:*
+        version: link:../database
       zod:
         specifier: 'catalog:'
         version: 4.6.5
