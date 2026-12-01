@@ -303,8 +303,8 @@ onBeforeUnmount(() => {
   width: 1.75rem;
   height: 1.75rem;
   border-radius: var(--radius-md);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   font-size: 1.125rem;
   line-height: 1;
   cursor: pointer;
@@ -312,7 +312,7 @@ onBeforeUnmount(() => {
 }
 
 .history-header__new:hover {
-  background: var(--color-accent-hover);
+  background: var(--color-primary-hover);
 }
 
 .history-list {
@@ -351,7 +351,7 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-md);
   background: var(--color-surface-raised);
   color: var(--color-text-secondary);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+  box-shadow: var(--shadow-control);
   cursor: pointer;
 }
 
@@ -387,6 +387,6 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   z-index: 10;
-  background: rgba(15, 23, 42, 0.35);
+  background: var(--color-overlay-soft);
 }
 </style>

@@ -97,9 +97,10 @@ describe('useTheme', () => {
   it('默认使用系统主题，并根据系统偏好应用浅色或深色', async () => {
     // 系统偏好为深色，必须在导入前设置：模块初始化时只会读取一次。
     const { useTheme } = await importThemeModule(true);
-    const { theme } = useTheme();
+    const { theme, resolvedTheme } = useTheme();
 
     expect(theme.value).toBe('system');
+    expect(resolvedTheme.value).toBe('dark');
     expect(dataset.theme).toBe('dark');
     expect(storage[STORAGE_KEYS.theme]).toBe('system');
     expect(addEventListenerMock).toHaveBeenCalledWith('change', expect.any(Function));
@@ -133,11 +134,12 @@ describe('useTheme', () => {
 
   it('仅在系统主题模式下响应系统偏好变化', async () => {
     const { useTheme } = await importThemeModule();
-    const { theme, changeTheme } = useTheme();
+    const { theme, resolvedTheme, changeTheme } = useTheme();
 
     setSystemPrefersDark(true);
     emitSystemThemeChange();
     expect(dataset.theme).toBe('dark');
+    expect(resolvedTheme.value).toBe('dark');
 
     changeTheme('light');
     // 系统偏好在“显式选择主题”后继续变化，都不应覆盖用户的选择。
@@ -148,6 +150,7 @@ describe('useTheme', () => {
     setSystemPrefersDark(true);
     emitSystemThemeChange();
     expect(theme.value).toBe('light');
+    expect(resolvedTheme.value).toBe('light');
     expect(dataset.theme).toBe('light');
     expect(storage[STORAGE_KEYS.theme]).toBe('light');
   });

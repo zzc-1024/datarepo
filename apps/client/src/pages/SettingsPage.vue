@@ -28,6 +28,24 @@
 
     <div class="settings-row">
       <div class="settings-row__copy">
+        <label for="layout-select">{{ t('settings.layout') }}</label>
+        <p id="layout-description">{{ t('settings.layout_description') }}</p>
+      </div>
+
+      <select
+        id="layout-select"
+        :value="layoutId"
+        aria-describedby="layout-description"
+        @change="handleLayoutChange"
+      >
+        <option v-for="layout in layouts" :key="layout.id" :value="layout.id">
+          {{ t(layout.labelKey) }}
+        </option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <div class="settings-row__copy">
         <label for="theme-select">{{ t('settings.theme') }}</label>
         <p id="theme-description">{{ t('settings.theme_description') }}</p>
       </div>
@@ -61,6 +79,8 @@ import {
 } from '@repo/composables';
 import { THEMES } from '@repo/styles/themes';
 
+import { isLayoutId, useLayoutManager } from '@/layouts/layoutManager';
+
 const LANGUAGE_LABELS = {
   zh_CN: '简体中文',
   en_US: 'English',
@@ -68,6 +88,7 @@ const LANGUAGE_LABELS = {
 
 const { t, language, changeLanguage } = useI18n();
 const { theme, changeTheme } = useTheme();
+const { layoutId, layouts, changeLayout } = useLayoutManager();
 
 function handleLanguageChange(event: Event) {
   const nextLanguage = (event.target as HTMLSelectElement).value as SupportedLanguage;
@@ -77,6 +98,15 @@ function handleLanguageChange(event: Event) {
 function handleThemeChange(event: Event) {
   const nextTheme = (event.target as HTMLSelectElement).value as Theme;
   changeTheme(nextTheme);
+}
+
+function handleLayoutChange(event: Event) {
+  const nextLayout = (event.target as HTMLSelectElement).value;
+  if (!isLayoutId(nextLayout)) {
+    console.error(`[SettingsPage] 不支持的布局：${nextLayout}`);
+    return;
+  }
+  changeLayout(nextLayout);
 }
 </script>
 

@@ -2,6 +2,8 @@
 export const STORAGE_KEYS = {
   /** 主题偏好：system 或 @repo/styles 提供的主题名称 */
   theme: 'unirepo-theme',
+  /** 客户端当前使用的布局 */
+  layout: 'unirepo-layout',
 } as const;
 
 /** 所有合法存储键的联合类型，可用于约束通用存取函数的入参 */

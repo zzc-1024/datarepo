@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import DesktopLayout from '@/layouts/DesktopLayout.vue';
+import { useLayoutManager } from '@/layouts/layoutManager';
+
+const { activeLayout } = useLayoutManager();
 </script>
 
 <template>
-  <DesktopLayout />
+  <component :is="activeLayout.component" :key="activeLayout.id" />
 </template>

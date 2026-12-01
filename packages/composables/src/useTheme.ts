@@ -1,5 +1,5 @@
 import { getSystemTheme, THEMES, type ThemeName } from '@repo/styles/themes';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 import { STORAGE_KEYS } from './storageKeys';
 
@@ -9,6 +9,7 @@ export type Theme = 'system' | ThemeName;
 /** 模块加载时读取一次系统配色，用于初始化主题并监听后续变化。 */
 const systemThemeMedia =
   typeof window === 'undefined' ? null : window.matchMedia('(prefers-color-scheme: dark)');
+const systemTheme = ref<ThemeName>(getSystemTheme(systemThemeMedia?.matches ? 'dark' : 'light'));
 
 /** 校验本地存储的值是否仍属于当前支持的主题。 */
 function isTheme(value: string | null): value is Theme {
@@ -30,14 +31,14 @@ function getInitialTheme(): Theme {
 }
 
 const theme = ref<Theme>(getInitialTheme());
+const resolvedTheme = computed<ThemeName>(() =>
+  theme.value === 'system' ? systemTheme.value : theme.value,
+);
 
 /** 将主题应用到根元素，并尽力持久化用户偏好。 */
 function applyTheme(nextTheme: Theme): void {
   if (typeof document !== 'undefined') {
-    document.documentElement.dataset.theme =
-      nextTheme === 'system'
-        ? getSystemTheme(systemThemeMedia?.matches ? 'dark' : 'light')
-        : nextTheme;
+    document.documentElement.dataset.theme = nextTheme === 'system' ? systemTheme.value : nextTheme;
   }
 
   try {
@@ -50,6 +51,7 @@ function applyTheme(nextTheme: Theme): void {
 // 模块初始化时立即应用恢复出的主题。
 applyTheme(theme.value);
 systemThemeMedia?.addEventListener('change', () => {
+  systemTheme.value = getSystemTheme(systemThemeMedia.matches ? 'dark' : 'light');
   if (theme.value === 'system') {
     applyTheme('system');
   }
@@ -62,5 +64,5 @@ export function useTheme() {
     applyTheme(nextTheme);
   }
 
-  return { theme, changeTheme };
+  return { theme, resolvedTheme, changeTheme };
 }

@@ -20,12 +20,12 @@ import { useI18n } from '@repo/composables';
 import type { AppDef } from '@repo/composables';
 import { computed, defineAsyncComponent, markRaw, onMounted, ref, type Component } from 'vue';
 
-import { routeLoaders } from '@/router';
+import { loadRouteDefinitions } from '@/router';
 import type { RouteDefinition, RouteIcon } from '@/router/routeTypes';
 
 /* ========== 应用注册表：路由 → 桌面应用 ========== */
-/** 应用图标底色（按路由顺序循环取用） */
-const APP_COLORS = ['#2563eb', '#7e22ce', '#0d9488', '#ea580c', '#16a34a', '#db2777'];
+/** 路由生成的应用图标统一使用当前主题主色。 */
+const DEFAULT_APP_COLOR = 'var(--color-primary)';
 
 /** 从路由图标中收集 SVG path 数据（与 DefaultLayout 的渲染方式一致） */
 function getIconPaths(icon: RouteIcon): string[] {
@@ -40,10 +40,10 @@ function getIconPaths(icon: RouteIcon): string[] {
 const routes = ref<RouteDefinition[]>([]);
 const { t } = useI18n();
 const apps = computed<AppDef[]>(() =>
-  routes.value.map((route, index) => ({
+  routes.value.map((route) => ({
     id: route.path,
     name: t.value(route.meta.name),
-    color: APP_COLORS[index % APP_COLORS.length] ?? '#2563eb',
+    color: DEFAULT_APP_COLOR,
     icon: getIconPaths(route.meta.icon),
   })),
 );
@@ -61,13 +61,7 @@ function getAppName(id: string): string {
 /** 加载路由注册表：新增路由 = 桌面自动多一个图标，窗口内渲染对应页面 */
 async function loadApps(): Promise<void> {
   try {
-    const loadedRoutes = await Promise.all(
-      Object.values(routeLoaders).map(async (loadRoute) => (await loadRoute()).default),
-    );
-    loadedRoutes.sort(
-      (left, right) =>
-        left.meta.rank - right.meta.rank || left.meta.name.localeCompare(right.meta.name),
-    );
+    const loadedRoutes = await loadRouteDefinitions();
 
     routes.value = loadedRoutes;
     loadedRoutes.forEach((route) => {

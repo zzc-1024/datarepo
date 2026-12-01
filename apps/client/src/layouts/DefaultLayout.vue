@@ -138,8 +138,8 @@ onMounted(() => {
 }
 
 .nav-bar button.active {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .nav-icon {
@@ -158,7 +158,7 @@ onMounted(() => {
 }
 
 .error-message {
-  color: var(--color-danger);
+  color: var(--color-error);
 }
 
 .page-panel {
