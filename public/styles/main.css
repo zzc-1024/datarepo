@@ -2,10 +2,13 @@
  * @repo/styles — 全局样式入口
  * 在应用入口引入：import '@repo/styles/main.css';
  *
- * 先应用第三方重置，再加载本项目的基础样式。
+ * 先应用第三方重置，再按“基础令牌 → 浅色主题 → 深色主题”的顺序加载样式。
  */
 @import './normalize.css';
 @import './base.css';
+@import './themes/light.css';
+@import './themes/dark.css';
+@import './themes/integrations.css';
 
 /* 统一盒模型，避免 padding 和边框增加元素声明的宽高。 */
 *,
@@ -29,6 +32,11 @@ body {
   color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-selection);
+  color: var(--color-selection-text);
 }
 
 /* 表单控件继承正文的字体和颜色，保持界面风格一致。 */

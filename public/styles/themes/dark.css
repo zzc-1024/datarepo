@@ -1,0 +1,135 @@
+/**
+ * 深色主题。
+ * 显式主题与系统深色 fallback 使用完全相同的配色，避免 JS 尚未初始化时出现闪烁。
+ */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-canvas: #0b1220;
+  --color-surface: #111827;
+  --color-surface-raised: #1f2937;
+  --color-surface-muted: #0f172a;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #ffffff;
+  --color-border: rgba(226, 232, 240, 0.14);
+  --color-border-strong: #526075;
+
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-primary-active: #3b82f6;
+  --color-primary-soft: rgba(59, 130, 246, 0.2);
+  --color-primary-border: rgba(96, 165, 250, 0.34);
+  --color-on-primary: #07152d;
+
+  --color-warning: #facc15;
+  --color-warning-hover: #fde047;
+  --color-warning-soft: rgba(250, 204, 21, 0.18);
+  --color-warning-border: rgba(250, 204, 21, 0.32);
+  --color-on-warning: #422006;
+
+  --color-error: #f87171;
+  --color-error-hover: #fca5a5;
+  --color-error-soft: rgba(248, 113, 113, 0.16);
+  --color-error-border: rgba(248, 113, 113, 0.34);
+  --color-on-error: #450a0a;
+
+  --color-focus: #8ab4f8;
+  --color-control-hover: rgba(255, 255, 255, 0.08);
+  --color-selection: rgba(96, 165, 250, 0.28);
+  --color-selection-text: var(--color-text-primary);
+  --color-overlay: rgba(0, 0, 0, 0.62);
+  --color-overlay-soft: rgba(0, 0, 0, 0.46);
+  --color-surface-translucent: rgba(17, 24, 39, 0.94);
+  --color-shadow: rgba(0, 0, 0, 0.42);
+  --color-shadow-soft: rgba(0, 0, 0, 0.24);
+
+  --color-desktop-wallpaper: linear-gradient(135deg, #102a56 0%, #17417d 50%, #4c1d95 100%);
+  --color-desktop-hover: rgba(255, 255, 255, 0.1);
+  --color-desktop-selected: rgba(255, 255, 255, 0.18);
+  --color-desktop-selected-border: rgba(255, 255, 255, 0.3);
+
+  --shadow-control: 0 1px 4px rgba(0, 0, 0, 0.42);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-toolbar: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-popover: 0 14px 36px rgba(0, 0, 0, 0.42), 0 3px 10px rgba(0, 0, 0, 0.32);
+  --shadow-toast: 0 18px 42px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.36);
+  --shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.56), 0 6px 18px rgba(0, 0, 0, 0.4);
+  --shadow-window: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-icon: 0 4px 10px rgba(0, 0, 0, 0.4);
+
+  --color-accent: var(--color-primary);
+  --color-accent-hover: var(--color-primary-hover);
+  --color-accent-soft: var(--color-primary-soft);
+  --color-on-accent: var(--color-on-primary);
+  --color-danger: var(--color-error);
+  --color-danger-soft: var(--color-error-soft);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --color-canvas: #0b1220;
+    --color-surface: #111827;
+    --color-surface-raised: #1f2937;
+    --color-surface-muted: #0f172a;
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #cbd5e1;
+    --color-text-muted: #94a3b8;
+    --color-text-inverse: #ffffff;
+    --color-border: rgba(226, 232, 240, 0.14);
+    --color-border-strong: #526075;
+
+    --color-primary: #60a5fa;
+    --color-primary-hover: #93c5fd;
+    --color-primary-active: #3b82f6;
+    --color-primary-soft: rgba(59, 130, 246, 0.2);
+    --color-primary-border: rgba(96, 165, 250, 0.34);
+    --color-on-primary: #07152d;
+
+    --color-warning: #facc15;
+    --color-warning-hover: #fde047;
+    --color-warning-soft: rgba(250, 204, 21, 0.18);
+    --color-warning-border: rgba(250, 204, 21, 0.32);
+    --color-on-warning: #422006;
+
+    --color-error: #f87171;
+    --color-error-hover: #fca5a5;
+    --color-error-soft: rgba(248, 113, 113, 0.16);
+    --color-error-border: rgba(248, 113, 113, 0.34);
+    --color-on-error: #450a0a;
+
+    --color-focus: #8ab4f8;
+    --color-control-hover: rgba(255, 255, 255, 0.08);
+    --color-selection: rgba(96, 165, 250, 0.28);
+    --color-selection-text: var(--color-text-primary);
+    --color-overlay: rgba(0, 0, 0, 0.62);
+    --color-overlay-soft: rgba(0, 0, 0, 0.46);
+    --color-surface-translucent: rgba(17, 24, 39, 0.94);
+    --color-shadow: rgba(0, 0, 0, 0.42);
+    --color-shadow-soft: rgba(0, 0, 0, 0.24);
+
+    --color-desktop-wallpaper: linear-gradient(135deg, #102a56 0%, #17417d 50%, #4c1d95 100%);
+    --color-desktop-hover: rgba(255, 255, 255, 0.1);
+    --color-desktop-selected: rgba(255, 255, 255, 0.18);
+    --color-desktop-selected-border: rgba(255, 255, 255, 0.3);
+
+    --shadow-control: 0 1px 4px rgba(0, 0, 0, 0.42);
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.3);
+    --shadow-toolbar: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --shadow-popover: 0 14px 36px rgba(0, 0, 0, 0.42), 0 3px 10px rgba(0, 0, 0, 0.32);
+    --shadow-toast: 0 18px 42px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.36);
+    --shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.56), 0 6px 18px rgba(0, 0, 0, 0.4);
+    --shadow-window: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-icon: 0 4px 10px rgba(0, 0, 0, 0.4);
+
+    --color-accent: var(--color-primary);
+    --color-accent-hover: var(--color-primary-hover);
+    --color-accent-soft: var(--color-primary-soft);
+    --color-on-accent: var(--color-on-primary);
+    --color-danger: var(--color-error);
+    --color-danger-soft: var(--color-error-soft);
+  }
+}

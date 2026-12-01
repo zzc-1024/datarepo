@@ -1,0 +1,71 @@
+/**
+ * 浅色主题，也是未声明 data-theme 时的默认配色。
+ * 语义名称是组件的唯一颜色入口；组件不应自行声明主色、警告色或错误色。
+ */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-canvas: #f3f6fa;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-text-primary: #172033;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #ffffff;
+  --color-border: rgba(15, 23, 42, 0.12);
+  --color-border-strong: #cbd5e1;
+
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-active: #1e40af;
+  --color-primary-soft: #dbeafe;
+  --color-primary-border: rgba(37, 99, 235, 0.24);
+  --color-on-primary: #ffffff;
+
+  --color-warning: #ca8a04;
+  --color-warning-hover: #a16207;
+  --color-warning-soft: #fef9c3;
+  --color-warning-border: rgba(161, 98, 7, 0.24);
+  --color-on-warning: #422006;
+
+  --color-error: #dc2626;
+  --color-error-hover: #b91c1c;
+  --color-error-soft: #fee2e2;
+  --color-error-border: rgba(220, 38, 38, 0.22);
+  --color-on-error: #ffffff;
+
+  --color-focus: var(--color-primary);
+  --color-control-hover: rgba(15, 23, 42, 0.06);
+  --color-selection: var(--color-primary-soft);
+  --color-selection-text: var(--color-text-primary);
+  --color-overlay: rgba(15, 23, 42, 0.46);
+  --color-overlay-soft: rgba(15, 23, 42, 0.32);
+  --color-surface-translucent: rgba(255, 255, 255, 0.94);
+  --color-shadow: rgba(15, 23, 42, 0.18);
+  --color-shadow-soft: rgba(15, 23, 42, 0.08);
+
+  --color-desktop-wallpaper: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+  --color-desktop-hover: rgba(255, 255, 255, 0.12);
+  --color-desktop-selected: rgba(255, 255, 255, 0.22);
+  --color-desktop-selected-border: rgba(255, 255, 255, 0.35);
+
+  --shadow-control: 0 1px 4px rgba(15, 23, 42, 0.2);
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.1);
+  --shadow-toolbar: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-popover: 0 14px 36px rgba(15, 23, 42, 0.16), 0 3px 10px rgba(15, 23, 42, 0.1);
+  --shadow-toast: 0 18px 42px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.1);
+  --shadow-dialog: 0 24px 64px rgba(15, 23, 42, 0.22), 0 6px 18px rgba(15, 23, 42, 0.12);
+  --shadow-window: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-icon: 0 4px 10px rgba(0, 0, 0, 0.3);
+  --shadow-desktop-label: 0 1px 3px rgba(0, 0, 0, 0.6);
+
+  /* 兼容旧消费方；新组件统一使用 primary/error 命名。 */
+  --color-accent: var(--color-primary);
+  --color-accent-hover: var(--color-primary-hover);
+  --color-accent-soft: var(--color-primary-soft);
+  --color-on-accent: var(--color-on-primary);
+  --color-danger: var(--color-error);
+  --color-danger-soft: var(--color-error-soft);
+}

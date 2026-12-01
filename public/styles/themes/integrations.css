@@ -1,0 +1,55 @@
+/**
+ * 第三方组件库的主题变量桥接。
+ * 外部库只允许读取这里映射的语义 token，不在应用中重复声明品牌色。
+ */
+:root,
+[data-theme] {
+  --devui-global-bg: var(--color-canvas);
+  --devui-base-bg: var(--color-surface);
+  --devui-form-control-bg: var(--color-surface);
+  --devui-gray-form-control-bg: var(--color-surface-muted);
+  --devui-disabled-bg: var(--color-surface-muted);
+  --devui-connected-overlay-bg: var(--color-surface-raised);
+
+  --devui-text: var(--color-text-primary);
+  --devui-text-weak: var(--color-text-secondary);
+  --devui-placeholder: var(--color-text-muted);
+  --devui-disabled-text: var(--color-text-muted);
+  --devui-aide-text: var(--color-text-muted);
+  --devui-light-text: var(--color-text-inverse);
+
+  --devui-brand: var(--color-primary);
+  --devui-primary: var(--color-primary);
+  --devui-primary-hover: var(--color-primary-hover);
+  --devui-primary-active: var(--color-primary-active);
+  --devui-primary-disabled: var(--color-primary-soft);
+  --devui-link: var(--color-primary);
+  --devui-link-active: var(--color-primary-active);
+  --devui-danger: var(--color-error);
+
+  --devui-line: var(--color-border);
+  --devui-dividing-line: var(--color-border);
+  --devui-form-control-line: var(--color-border-strong);
+  --devui-icon-fill: var(--color-text-secondary);
+  --devui-icon-hover-bg: var(--color-control-hover);
+  --devui-list-item-hover-bg: var(--color-control-hover);
+  --devui-list-item-hover-text: var(--color-text-primary);
+  --devui-list-item-active-bg: var(--color-primary-soft);
+  --devui-list-item-active-text: var(--color-primary);
+
+  --devui-shadow: var(--color-shadow);
+  --devui-hover-shadow: var(--color-shadow-soft);
+  --devui-box-shadow-length-base: 0 1px 6px 0;
+  --devui-shadow-length-connected-overlay: 0 2px 12px 0;
+
+  --devui-font-size: var(--font-size-md);
+  --devui-font-size-sm: var(--font-size-sm);
+  --devui-border-radius: var(--radius-sm);
+  --devui-border-radius-card: var(--radius-md);
+  --devui-border-radius-full: var(--radius-full);
+  --devui-animation-duration-fast: var(--duration-fast);
+  --devui-animation-duration-base: var(--duration-normal);
+  --devui-animation-duration-slow: 240ms;
+  --devui-animation-ease-in-out-smooth: var(--ease-standard);
+  --devui-animation-linear: linear;
+}
