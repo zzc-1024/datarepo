@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import { RepoTable, type TableColumn } from '@repo/components';
 import { h } from 'vue';
 import { ref } from 'vue';
-
-import { RepoTable, type TableColumn } from '@repo/components';
 
 interface Service {
   name: string;
@@ -71,31 +70,31 @@ const columns: TableColumn<Service>[] = [
 }
 
 .service-status.is-online {
-  color: #31703d;
+  color: var(--color-primary);
 }
 
 .service-status.is-paused {
-  color: #5f6670;
+  color: var(--color-text-muted);
 }
 
 .service-action {
   padding: 4px 10px;
-  border: 1px solid #dcdfe6;
+  border: 1px solid var(--color-border-strong);
   border-radius: 4px;
-  background: #fff;
-  color: #2672b9;
+  background: var(--color-surface);
+  color: var(--color-primary-hover);
   font-size: 12px;
   cursor: pointer;
 }
 
 .service-action:hover {
-  border-color: #a0cfff;
-  background: #ecf5ff;
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-soft);
 }
 
 .action-message {
   margin: 10px 0 0;
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 </style>

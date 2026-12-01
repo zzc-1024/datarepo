@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-
 import { ChatPanel } from '@repo/components';
+import { ref } from 'vue';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -48,8 +47,8 @@ function submitMessage(text: string): void {
 .chat-demo {
   height: 360px;
   overflow: hidden;
-  border: 1px solid #e4e7ed;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: #fff;
+  background: var(--color-surface);
 }
 </style>

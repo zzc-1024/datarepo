@@ -19,7 +19,11 @@ const examples = [
 
 const props: ReferenceItem[] = [
   { name: 'data', type: 'TData[]', description: '表格行数据。' },
-  { name: 'columns', type: 'TableColumn<TData>[]', description: '列配置，包含 accessor、label 和可选 render。' },
+  {
+    name: 'columns',
+    type: 'TableColumn<TData>[]',
+    description: '列配置，包含 accessor、label 和可选 render。',
+  },
   { name: 'tableKey', type: 'string', description: '表格实例标识。', defaultValue: "'data-table'" },
 ];
 
@@ -27,7 +31,12 @@ const columns: ReferenceItem[] = [
   { name: 'accessor', type: '(row: TData) => unknown', description: '从数据行读取本列值。' },
   { name: 'label', type: 'string', description: '表头显示文字。' },
   { name: 'render', type: '(row: TData) => VNodeChild', description: '自定义单元格渲染函数。' },
-  { name: 'align', type: "'left' | 'center' | 'right'", description: '单元格水平对齐方式。', defaultValue: "'left'" },
+  {
+    name: 'align',
+    type: "'left' | 'center' | 'right'",
+    description: '单元格水平对齐方式。',
+    defaultValue: "'left'",
+  },
   { name: 'width', type: 'string | number', description: '列宽；数字按像素处理。' },
 ];
 </script>
@@ -57,14 +66,14 @@ const columns: ReferenceItem[] = [
 
 .table-config-reference > h2 {
   margin: 8px 0 8px;
-  color: #303133;
+  color: var(--color-text-primary);
   font-size: 20px;
   font-weight: 600;
 }
 
 .table-config-reference > p {
   margin: 0;
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-size: 14px;
 }
 </style>

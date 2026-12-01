@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-
 import { WindowPane } from '@repo/components';
+import { ref } from 'vue';
 
 const visible = ref(true);
 </script>
@@ -28,7 +27,9 @@ const visible = ref(true);
         <p>通过 icon 插槽提供自定义图标；窗口控制按钮仍由组件负责。</p>
       </div>
     </WindowPane>
-    <button v-else class="restore-button" type="button" @click="visible = true">重新打开窗口</button>
+    <button v-else class="restore-button" type="button" @click="visible = true">
+      重新打开窗口
+    </button>
     <span class="window-state">{{ visible ? '窗口就绪' : '窗口已关闭' }}</span>
   </div>
 </template>
@@ -38,9 +39,9 @@ const visible = ref(true);
   position: relative;
   height: 300px;
   overflow: hidden;
-  border: 1px solid #e4e7ed;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: #f5f7fa;
+  background: var(--color-surface-muted);
   transform: translateZ(0);
 }
 
@@ -48,7 +49,7 @@ const visible = ref(true);
   width: 16px;
   height: 16px;
   fill: none;
-  stroke: #2672b9;
+  stroke: var(--color-primary-hover);
   stroke-linecap: round;
   stroke-width: 1.5;
 }
@@ -59,7 +60,7 @@ const visible = ref(true);
 }
 
 .window-label {
-  color: #2672b9;
+  color: var(--color-primary-hover);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -67,13 +68,13 @@ const visible = ref(true);
 
 .window-content h4 {
   margin: 8px 0;
-  color: #303133;
+  color: var(--color-text-primary);
   font-size: 16px;
 }
 
 .window-content p {
   margin: 0;
-  color: #606266;
+  color: var(--color-text-secondary);
   font-size: 13px;
 }
 
@@ -81,17 +82,17 @@ const visible = ref(true);
   position: absolute;
   right: 12px;
   bottom: 10px;
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-size: 11px;
 }
 
 .restore-button {
   margin: 16px;
   padding: 8px 12px;
-  border: 1px solid #dcdfe6;
+  border: 1px solid var(--color-border-strong);
   border-radius: 4px;
-  background: #fff;
-  color: #2672b9;
+  background: var(--color-surface);
+  color: var(--color-primary-hover);
   cursor: pointer;
 }
 </style>

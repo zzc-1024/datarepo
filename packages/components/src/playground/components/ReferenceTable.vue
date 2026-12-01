@@ -24,10 +24,16 @@ defineProps<{
         </thead>
         <tbody>
           <tr v-for="item in items" :key="item.name">
-            <td><code>{{ item.name }}</code></td>
-            <td><code>{{ item.type }}</code></td>
+            <td>
+              <code>{{ item.name }}</code>
+            </td>
+            <td>
+              <code>{{ item.type }}</code>
+            </td>
             <td>{{ item.description }}</td>
-            <td><code>{{ item.defaultValue ?? '—' }}</code></td>
+            <td>
+              <code>{{ item.defaultValue ?? '—' }}</code>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -42,7 +48,7 @@ defineProps<{
 
 h2 {
   margin: 0 0 16px;
-  color: #303133;
+  color: var(--color-text-primary);
   font-size: 20px;
   font-weight: 600;
   line-height: 1.4;
@@ -50,7 +56,7 @@ h2 {
 
 .reference-table-wrap {
   overflow: auto;
-  border: 1px solid #e4e7ed;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
 }
 
@@ -64,20 +70,20 @@ h2 {
 th,
 td {
   padding: 12px 16px;
-  border-bottom: 1px solid #e4e7ed;
+  border-bottom: 1px solid var(--color-border);
   text-align: left;
   vertical-align: top;
 }
 
 th {
-  background: #f5f7fa;
-  color: #606266;
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
   font-weight: 600;
   white-space: nowrap;
 }
 
 td {
-  color: #606266;
+  color: var(--color-text-secondary);
 }
 
 tbody tr:last-child td {
@@ -85,9 +91,8 @@ tbody tr:last-child td {
 }
 
 td code {
-  color: #2672b9;
+  color: var(--color-primary-hover);
   font-family: var(--font-mono);
   font-size: 13px;
 }
-
 </style>

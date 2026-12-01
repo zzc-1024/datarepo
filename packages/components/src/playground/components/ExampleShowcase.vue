@@ -86,9 +86,9 @@ async function copySource(source: string): Promise<void> {
 <style scoped>
 .example-card {
   overflow: hidden;
-  border: 1px solid #e4e7ed;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .example-heading {
@@ -101,14 +101,14 @@ async function copySource(source: string): Promise<void> {
 
 .example-heading h3 {
   margin: 0;
-  color: #303133;
+  color: var(--color-text-primary);
   font-size: 16px;
   font-weight: 600;
 }
 
 .example-heading p {
   margin: 6px 0 0;
-  color: #606266;
+  color: var(--color-text-secondary);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -117,8 +117,8 @@ async function copySource(source: string): Promise<void> {
   flex: 0 0 auto;
   padding: 4px 8px;
   border-radius: 4px;
-  background: #f5f7fa;
-  color: #5f6670;
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: 11px;
 }
@@ -126,14 +126,14 @@ async function copySource(source: string): Promise<void> {
 .example-preview {
   min-height: 150px;
   padding: 24px;
-  border-top: 1px solid #f0f2f5;
+  border-top: 1px solid var(--color-border);
 }
 
 .preview-loading {
   display: grid;
   min-height: 100px;
   place-items: center;
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-size: 13px;
 }
 
@@ -143,8 +143,8 @@ async function copySource(source: string): Promise<void> {
   justify-content: space-between;
   gap: 16px;
   padding: 10px 24px;
-  border-top: 1px solid #e4e7ed;
-  background: #fcfcfd;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
 }
 
 .preview-label,
@@ -152,7 +152,7 @@ async function copySource(source: string): Promise<void> {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
@@ -160,7 +160,7 @@ async function copySource(source: string): Promise<void> {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #31703d;
+  background: var(--color-primary);
 }
 
 .code-toggle,
@@ -172,15 +172,15 @@ async function copySource(source: string): Promise<void> {
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: #606266;
+  color: var(--color-text-secondary);
   font-size: 12px;
   cursor: pointer;
 }
 
 .code-toggle:hover,
 .copy-button:hover {
-  color: #2672b9;
-  background: #ecf5ff;
+  color: var(--color-primary-hover);
+  background: var(--color-primary-soft);
 }
 
 .code-toggle svg {
@@ -194,20 +194,20 @@ async function copySource(source: string): Promise<void> {
 }
 
 .copy-status {
-  color: #31703d;
+  color: var(--color-primary);
 }
 
 .source-view {
   max-height: 520px;
   overflow: auto;
-  border-top: 1px solid #e4e7ed;
-  background: #f8fafc;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
 }
 
 pre {
   margin: 0;
   padding: 20px 24px;
-  color: #303133;
+  color: var(--color-text-primary);
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.7;

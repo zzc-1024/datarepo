@@ -44,7 +44,7 @@ const statusClass: Record<string, string> = {
   min-height: 300px;
   align-items: center;
   justify-content: center;
-  background: #fcfcfd;
+  background: var(--color-surface-muted);
 }
 
 .custom-item {
@@ -60,20 +60,20 @@ const statusClass: Record<string, string> = {
 }
 
 .status-ready {
-  background: #31703d;
+  background: var(--color-primary);
 }
 
 .status-testing {
-  background: #8a5a00;
+  background: var(--color-warning-hover);
 }
 
 .status-offline {
-  background: #5f6670;
+  background: var(--color-text-muted);
 }
 
 .custom-item code {
   margin-left: auto;
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: 10px;
 }

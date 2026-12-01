@@ -8,4 +8,8 @@ export const settings = {
   theme: 'Appearance',
   theme_description: 'Choose a theme or follow your system appearance.',
   theme_system: 'System',
+  layout: 'Interface layout',
+  layout_description: 'Choose the desktop-style or traditional web layout.',
+  layout_desktop: 'Desktop',
+  layout_web: 'Web',
 } satisfies TranslationShape<SettingsMessages>;

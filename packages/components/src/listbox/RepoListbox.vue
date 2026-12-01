@@ -109,9 +109,9 @@ const grouped = computed(() => {
   flex-direction: column;
   padding: 0.25rem; /* p-1 */
   border-radius: 0.5rem; /* rounded-lg */
-  border: 1px solid #e5e7eb;
-  background: #ffffff;
-  color: #065f46;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-primary);
   margin-left: auto;
   margin-right: auto;
   overflow: auto;
@@ -123,7 +123,7 @@ const grouped = computed(() => {
   width: 100%;
   padding: 0.25rem 0.5rem; /* py-1 px-2 */
   font-size: 0.875rem; /* text-sm */
-  color: #065f46;
+  color: var(--color-primary);
   user-select: none;
   border-radius: 0.25rem; /* rounded */
   outline: none;
@@ -135,18 +135,18 @@ const grouped = computed(() => {
 }
 
 .lb-item[data-highlighted] {
-  outline: 1px solid #065f46;
+  outline: 1px solid var(--color-focus);
   outline-offset: -1px;
 }
 
 .lb-item:focus-visible {
-  outline: 1px solid #065f46;
+  outline: 1px solid var(--color-focus);
   outline-offset: -1px;
 }
 
 .lb-item[data-state='checked'] {
-  background: #065f46;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .lb-item[data-disabled] {
@@ -159,7 +159,7 @@ const grouped = computed(() => {
   padding: 0.5rem 0.5rem 0.25rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   user-select: none;

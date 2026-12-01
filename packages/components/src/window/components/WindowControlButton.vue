@@ -69,7 +69,7 @@ const titleKeys = {
 }
 
 .control-button--close:hover {
-  background-color: var(--color-danger);
-  color: var(--color-on-accent);
+  background-color: var(--color-error);
+  color: var(--color-on-error);
 }
 </style>

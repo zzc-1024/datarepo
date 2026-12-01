@@ -41,7 +41,7 @@ function clearSelection(): void {
       @dblclick="openApp(app)"
     >
       <div class="app-icon__badge" :style="{ backgroundColor: app.color }">
-        <svg viewBox="0 0 24 24" fill="#ffffff">
+        <svg viewBox="0 0 24 24" fill="currentColor">
           <path v-for="(pathData, index) in app.icon" :key="index" :d="pathData" />
         </svg>
       </div>
@@ -93,6 +93,7 @@ function clearSelection(): void {
     display: flex;
     align-items: center;
     justify-content: center;
+    color: var(--color-text-inverse);
     box-shadow: var(--shadow-icon);
 
     svg {

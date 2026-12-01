@@ -19,7 +19,7 @@
               <span>{{ item.name ?? t('chat.user') }}</span>
             </div>
           </template>
-          <McMarkdownCard :content="item.content"></McMarkdownCard>
+          <McMarkdownCard :content="item.content" :theme="resolvedTheme"></McMarkdownCard>
         </McBubble>
 
         <!-- AI消息 -->
@@ -38,6 +38,7 @@
           <McMarkdownCard
             :enable-think="true"
             :content="item.content"
+            :theme="resolvedTheme"
             :typing="true"
             :typing-options="{ style: 'color', interval: 1 }"
           ></McMarkdownCard>
@@ -71,7 +72,7 @@ import {
   McMarkdownCard,
 } from '@matechat/core';
 import { logo } from '@repo/assets';
-import { useI18n } from '@repo/composables';
+import { useI18n, useTheme } from '@repo/composables';
 
 // ================= 类型定义 =================
 export interface MessageItem {
@@ -105,6 +106,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const { resolvedTheme } = useTheme();
 </script>
 
 <style scoped>
@@ -124,5 +126,27 @@ const { t } = useI18n();
   flex: 1; /* 占据 Header 和 Sender 之外的所有空间 */
   min-height: 0; /* 关键！允许 flex 子项收缩以触发内部滚动 */
   overflow-y: auto;
+}
+
+.chat-layout :deep(.mc-bubble-loading .loading-dot) {
+  background-color: var(--color-primary);
+  animation-name: repo-chat-loading;
+}
+
+.chat-layout :deep(.mc-bubble-avatar-background-0) {
+  background-color: var(--color-primary);
+}
+
+.chat-layout :deep(.mc-bubble-avatar-background-1) {
+  background-color: var(--color-primary-hover);
+}
+
+@keyframes repo-chat-loading {
+  from {
+    background-color: var(--color-primary);
+  }
+  to {
+    background-color: var(--color-primary-soft);
+  }
 }
 </style>

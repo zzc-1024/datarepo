@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import type { PlaygroundExample, ReferenceItem } from '../types';
 import ExampleShowcase from './ExampleShowcase.vue';
 import ReferenceTable from './ReferenceTable.vue';
-
-import type { PlaygroundExample, ReferenceItem } from '../types';
 
 defineProps<{
   /** Component heading shown on the reference page. */
@@ -63,7 +62,7 @@ defineProps<{
 
 .page-eyebrow,
 .section-kicker {
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
@@ -80,12 +79,12 @@ defineProps<{
 .page-eyebrow-line {
   width: 24px;
   height: 1px;
-  background: #409eff;
+  background: var(--color-primary);
 }
 
 h1 {
   margin: 0;
-  color: #303133;
+  color: var(--color-text-primary);
   font-size: clamp(28px, 3.5vw, 36px);
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -94,7 +93,7 @@ h1 {
 
 .page-summary {
   margin: 12px 0 0;
-  color: #606266;
+  color: var(--color-text-secondary);
   font-size: 16px;
   line-height: 1.65;
 }
@@ -102,7 +101,7 @@ h1 {
 .page-description {
   max-width: 70ch;
   margin: 10px 0 0;
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -114,20 +113,20 @@ h1 {
   min-height: 54px;
   margin-top: 24px;
   padding: 12px 16px;
-  border: 1px solid #e4e7ed;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: #fcfcfd;
+  background: var(--color-surface-muted);
 }
 
 .import-label {
   flex: 0 0 auto;
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
 .import-callout code {
   overflow: auto;
-  color: #2672b9;
+  color: var(--color-primary-hover);
   font-family: var(--font-mono);
   font-size: 12px;
 }
@@ -146,14 +145,14 @@ h1 {
 
 .section-title h2 {
   margin: 6px 0 0;
-  color: #303133;
+  color: var(--color-text-primary);
   font-size: 21px;
   font-weight: 600;
 }
 
 .section-caption {
   padding-bottom: 3px;
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 

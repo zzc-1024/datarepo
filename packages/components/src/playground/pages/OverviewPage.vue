@@ -63,7 +63,7 @@ const componentPages = pageGroups.find((group) => group.title === '基础组件'
 .eyebrow,
 .section-kicker,
 .quick-start-label {
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -80,12 +80,12 @@ const componentPages = pageGroups.find((group) => group.title === '基础组件'
 .eyebrow-line {
   width: 24px;
   height: 1px;
-  background: #409eff;
+  background: var(--color-primary);
 }
 
 h1 {
   margin: 0;
-  color: #303133;
+  color: var(--color-text-primary);
   font-size: clamp(30px, 4vw, 40px);
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -95,7 +95,7 @@ h1 {
 .lead {
   max-width: 70ch;
   margin: 18px 0 0;
-  color: #606266;
+  color: var(--color-text-secondary);
   font-size: 16px;
   line-height: 1.8;
 }
@@ -107,19 +107,19 @@ h1 {
   gap: 24px;
   margin-top: 36px;
   padding: 20px 24px;
-  border: 1px solid #e4e7ed;
-  border-left: 3px solid #409eff;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
   border-radius: 6px;
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .quick-start-label {
-  color: #2672b9;
+  color: var(--color-primary-hover);
 }
 
 .quick-start p {
   margin: 6px 0 0;
-  color: #606266;
+  color: var(--color-text-secondary);
   font-size: 13px;
 }
 
@@ -127,8 +127,8 @@ h1 {
   margin: 0;
   padding: 10px 12px;
   border-radius: 4px;
-  background: #f5f7fa;
-  color: #303133;
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
   font-family: var(--font-mono);
   font-size: 12px;
   white-space: nowrap;
@@ -143,18 +143,18 @@ h1 {
 
 .section-heading h2 {
   margin: 6px 0 0;
-  color: #303133;
+  color: var(--color-text-primary);
   font-size: 21px;
   font-weight: 600;
 }
 
 .component-count {
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
 .component-list {
-  border-top: 1px solid #e4e7ed;
+  border-top: 1px solid var(--color-border);
 }
 
 .component-item {
@@ -162,17 +162,17 @@ h1 {
   align-items: center;
   gap: 18px;
   min-height: 78px;
-  border-bottom: 1px solid #e4e7ed;
+  border-bottom: 1px solid var(--color-border);
   transition: background-color 120ms ease;
 }
 
 .component-item:hover {
-  background: #f8fafc;
+  background: var(--color-surface-muted);
 }
 
 .component-number {
   width: 32px;
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: 12px;
 }
@@ -183,14 +183,14 @@ h1 {
 
 .component-copy h3 {
   margin: 0;
-  color: #303133;
+  color: var(--color-text-primary);
   font-size: 15px;
   font-weight: 600;
 }
 
 .component-copy p {
   margin: 5px 0 0;
-  color: #5f6670;
+  color: var(--color-text-muted);
   font-size: 13px;
 }
 
@@ -198,7 +198,7 @@ h1 {
   width: 16px;
   height: 16px;
   fill: none;
-  stroke: #5f6670;
+  stroke: var(--color-text-muted);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.4;
@@ -207,7 +207,7 @@ h1 {
 
 .component-item:hover > svg {
   transform: translateX(3px);
-  stroke: #2672b9;
+  stroke: var(--color-primary-hover);
 }
 
 .note {
@@ -216,9 +216,9 @@ h1 {
   gap: 12px;
   margin-top: 32px;
   padding: 14px 16px;
-  border: 1px solid #d9ecff;
+  border: 1px solid var(--color-primary-soft);
   border-radius: 6px;
-  background: #f4f9ff;
+  background: var(--color-primary-soft);
 }
 
 .note-marker {
@@ -227,9 +227,9 @@ h1 {
   height: 18px;
   place-items: center;
   flex: 0 0 auto;
-  border: 1px solid #409eff;
+  border: 1px solid var(--color-primary);
   border-radius: 50%;
-  color: #2672b9;
+  color: var(--color-primary-hover);
   font-family: Georgia, serif;
   font-size: 12px;
   font-style: italic;
@@ -237,13 +237,13 @@ h1 {
 
 .note p {
   margin: 0;
-  color: #606266;
+  color: var(--color-text-secondary);
   font-size: 13px;
   line-height: 1.6;
 }
 
 .note code {
-  color: #2672b9;
+  color: var(--color-primary-hover);
   font-family: var(--font-mono);
   font-size: 12px;
 }

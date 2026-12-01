@@ -37,6 +37,6 @@ const labels: Record<string, string> = {
   min-height: 300px;
   align-items: center;
   justify-content: center;
-  background: #fcfcfd;
+  background: var(--color-surface-muted);
 }
 </style>

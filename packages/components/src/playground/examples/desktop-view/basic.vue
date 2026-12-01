@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-
 import { DesktopView } from '@repo/components';
 import type { AppDef } from '@repo/composables';
+import { ref } from 'vue';
 
 defineOptions({ name: 'DesktopViewBasicExample' });
 
@@ -11,19 +10,19 @@ const apps: AppDef[] = [
   {
     id: 'notes',
     name: '便笺',
-    color: '#2672b9',
+    color: 'var(--color-primary-hover)',
     icon: ['M5 3.5h14v17H5z', 'M8 8h8M8 12h8M8 16h5'],
   },
   {
     id: 'archive',
     name: '文件',
-    color: '#8a5a00',
+    color: 'var(--color-warning-hover)',
     icon: ['M3 5h18v15H3z', 'M2 5l2-3h6l2 3', 'M8 11h8'],
   },
   {
     id: 'reports',
     name: '报表',
-    color: '#31703d',
+    color: 'var(--color-primary)',
     icon: ['M4 3h16v18H4z', 'M8 8h8M8 12h8M8 16h4'],
   },
 ];
@@ -41,7 +40,7 @@ const apps: AppDef[] = [
   position: relative;
   height: 300px;
   overflow: hidden;
-  border: 1px solid #e4e7ed;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
 }
 
@@ -57,8 +56,8 @@ const apps: AppDef[] = [
   bottom: 10px;
   padding: 4px 8px;
   border-radius: 4px;
-  background: rgba(31, 45, 61, 0.62);
-  color: #fff;
+  background: var(--color-overlay);
+  color: var(--color-text-inverse);
   font-size: 11px;
   pointer-events: none;
 }
