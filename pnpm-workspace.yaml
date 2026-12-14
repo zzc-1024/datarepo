@@ -56,3 +56,13 @@ catalog:
 
   # 开发工具
   npm-run-all2: ^9.0.2
+
+permissions:
+  '@tanstack/vue-table':
+    skills: [getting-started, table-state]
+  drizzle-kit:
+    skills: true
+
+skills:
+  dirs:
+    - .agents/skills
