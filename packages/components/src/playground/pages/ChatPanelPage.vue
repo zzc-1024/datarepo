@@ -17,7 +17,11 @@ const examples = [
 ];
 
 const props: ReferenceItem[] = [
-  { name: 'messages', type: 'MessageItem[]', description: '聊天消息列表，支持 user 与 assistant 消息。' },
+  {
+    name: 'messages',
+    type: 'MessageItem[]',
+    description: '聊天消息列表，支持 user 与 assistant 消息。',
+  },
   { name: 'inputValue', type: 'string', description: '输入框当前内容。' },
   { name: 'loading', type: 'boolean', description: '是否处于等待回复状态。' },
 ];

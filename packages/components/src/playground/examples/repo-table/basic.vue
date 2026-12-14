@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-
 import { RepoTable, type TableColumn } from '@repo/components';
+import { ref } from 'vue';
 
 defineOptions({ name: 'RepoTableBasicExample' });
 

@@ -17,7 +17,11 @@ const examples = [
 ];
 
 const props: ReferenceItem[] = [
-  { name: 'apps', type: 'AppDef[]', description: '桌面应用列表，包含 id、name、color 与 SVG path 数据。' },
+  {
+    name: 'apps',
+    type: 'AppDef[]',
+    description: '桌面应用列表，包含 id、name、color 与 SVG path 数据。',
+  },
 ];
 
 const events: ReferenceItem[] = [

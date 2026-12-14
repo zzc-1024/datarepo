@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
-
 import { RepoButton, RepoInput, RepoListbox, RepoSelect } from '@repo/components';
 import { useTheme, type Theme } from '@repo/composables';
 import { THEMES } from '@repo/styles/themes';
+import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
+
 import { docsPages, pageGroups } from './playground/registry';
 
 const activePageId = ref(readHash());

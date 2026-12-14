@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { RepoButton } from '@repo/components';
 import { onUnmounted, ref } from 'vue';
 
-import { RepoButton } from '@repo/components';
 import type { PlaygroundExample } from '../types';
 
 defineProps<{
@@ -69,7 +69,12 @@ async function copySource(source: string): Promise<void> {
           </template>
           {{ codeVisible ? '收起代码' : '查看代码' }}
         </RepoButton>
-        <RepoButton v-if="codeVisible" variant="ghost" size="sm" @click="copySource(example.source)">
+        <RepoButton
+          v-if="codeVisible"
+          variant="ghost"
+          size="sm"
+          @click="copySource(example.source)"
+        >
           复制
         </RepoButton>
       </div>

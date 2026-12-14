@@ -3,17 +3,11 @@
   "version": "10",
   "dialect": "postgres",
   "id": "3956dccb-3aaf-4b5d-bf06-1cad57a0a748",
-  "prevIds": [
-    "00000000-0000-0000-0000-000000000000"
-  ],
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
   "footprints": [
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "conversations"
-      ],
+      "statementTarget": ["table", "public", "conversations"],
       "writes": [
         "s|tbl|public.conversations",
         "n|tbl|public.conversations",
@@ -22,17 +16,11 @@
         "n|type|public.conversations",
         "n|rel|public.conversations_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "model_providers"
-      ],
+      "statementTarget": ["table", "public", "model_providers"],
       "writes": [
         "s|tbl|public.model_providers",
         "n|tbl|public.model_providers",
@@ -41,9 +29,7 @@
         "n|type|public.model_providers",
         "n|rel|public.model_providers_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     }
   ],
   "ddl": [
@@ -206,9 +192,7 @@
       "schema": "public",
       "table": "conversations",
       "name": "conversations_pkey",
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "entityType": "pks"
     },
@@ -216,9 +200,7 @@
       "schema": "public",
       "table": "model_providers",
       "name": "model_providers_pkey",
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "entityType": "pks"
     }

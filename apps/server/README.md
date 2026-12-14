@@ -15,6 +15,7 @@ Drizzle 表结构和共享 Zod 模型位于 `packages/database`，服务端保�
 
 - `DATABASE_PROVIDER=pglite`（默认）：`PGLITE_DATA_DIR=./data/pglite` 将数据保存到
   服务端工作目录下。相对路径以启动命令的工作目录为准；迁移与服务启动必须使用相同路径。
+  磁盘数据库的父目录在迁移或启动时自动创建。
   测试可使用 `PGLITE_DATA_DIR=memory://`。PGlite 数据目录仅供单进程使用，
   不适合多副本或无持久磁盘的云函数。
 - `DATABASE_PROVIDER=pg`：设置 `DATABASE_URL` 为 PostgreSQL 连接字符串，例如

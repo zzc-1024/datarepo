@@ -20,14 +20,23 @@ const props: ReferenceItem[] = [
   { name: 'title', type: 'string', description: '窗口标题。' },
   { name: 'visible', type: 'boolean', description: '控制窗口显示状态。', defaultValue: 'true' },
   { name: 'icon', type: 'string', description: '标题栏图标 URL。', defaultValue: "''" },
-  { name: 'initialRect', type: 'Rect', description: '初始窗口位置和尺寸。', defaultValue: '{ x: 120, y: 100, width: 680, height: 440 }' },
+  {
+    name: 'initialRect',
+    type: 'Rect',
+    description: '初始窗口位置和尺寸。',
+    defaultValue: '{ x: 120, y: 100, width: 680, height: 440 }',
+  },
   { name: 'minWidth', type: 'number', description: '窗口最小宽度。', defaultValue: '320' },
   { name: 'minHeight', type: 'number', description: '窗口最小高度。', defaultValue: '200' },
   { name: 'zIndex', type: 'number', description: '窗口层级。', defaultValue: '100' },
 ];
 
 const events: ReferenceItem[] = [
-  { name: 'update:visible', type: '(value: boolean) => void', description: '窗口显示状态变化，可用于 v-model:visible。' },
+  {
+    name: 'update:visible',
+    type: '(value: boolean) => void',
+    description: '窗口显示状态变化，可用于 v-model:visible。',
+  },
   { name: 'close', type: '() => void', description: '点击关闭按钮。' },
   { name: 'minimize', type: '() => void', description: '点击最小化按钮。' },
   { name: 'restore', type: '() => void', description: '从最小化状态还原。' },

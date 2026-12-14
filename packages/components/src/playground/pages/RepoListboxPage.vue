@@ -17,18 +17,39 @@ const examples = [
 ];
 
 const props: ReferenceItem[] = [
-  { name: 'items', type: 'ListboxEntry[]', description: '列表项，包含 value，可选 group 与 disabled。' },
-  { name: 'labels', type: 'Record<string | number, string>', description: 'value 到显示文案的映射。', defaultValue: '{}' },
+  {
+    name: 'items',
+    type: 'ListboxEntry[]',
+    description: '列表项，包含 value，可选 group 与 disabled。',
+  },
+  {
+    name: 'labels',
+    type: 'Record<string | number, string>',
+    description: 'value 到显示文案的映射。',
+    defaultValue: '{}',
+  },
   { name: 'groupOrder', type: 'string[]', description: '分组排序；未指定的分组按出现顺序追加。' },
-  { name: 'modelValue', type: 'string | number | null', description: '当前选中项的值；提供后可通过 update:modelValue 接收变更。' },
+  {
+    name: 'modelValue',
+    type: 'string | number | null',
+    description: '当前选中项的值；提供后可通过 update:modelValue 接收变更。',
+  },
 ];
 
 const slots: ReferenceItem[] = [
-  { name: 'item', type: '{ item, label }', description: '自定义选项内容；item 为列表项，label 为映射文案。' },
+  {
+    name: 'item',
+    type: '{ item, label }',
+    description: '自定义选项内容；item 为列表项，label 为映射文案。',
+  },
 ];
 
 const events: ReferenceItem[] = [
-  { name: 'update:modelValue', type: '(value: string | number | null) => void', description: '用户选择其他列表项时触发。' },
+  {
+    name: 'update:modelValue',
+    type: '(value: string | number | null) => void',
+    description: '用户选择其他列表项时触发。',
+  },
 ];
 </script>
 
