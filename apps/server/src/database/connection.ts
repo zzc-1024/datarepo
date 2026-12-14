@@ -1,3 +1,6 @@
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
@@ -9,6 +12,10 @@ export function createDatabase(env: NodeJS.ProcessEnv = process.env) {
   if (provider === 'pglite') {
     const dataDir = env.PGLITE_DATA_DIR ?? './data/pglite';
     if (!dataDir.trim()) throw new Error('PGLITE_DATA_DIR must not be empty.');
+    if (!/^(?:memory|idb|opfs-ahp|memfs2opfs):\/\//.test(dataDir)) {
+      const path = dataDir.startsWith('file://') ? dataDir.slice(7) : dataDir;
+      if (path) mkdirSync(dirname(path), { recursive: true });
+    }
     const client = new PGlite(dataDir);
     return {
       provider,
