@@ -33,6 +33,7 @@ build
 dist
 apps/server/cloudbase/index.js
 apps/server/data
+apps/auth/data
 apps/client/cloudbase/index.js
 
 
